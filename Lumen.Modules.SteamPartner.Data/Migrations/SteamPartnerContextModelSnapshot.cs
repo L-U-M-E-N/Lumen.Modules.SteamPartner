@@ -16,7 +16,7 @@ partial class SteamPartnerContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261127170838_RemoveWrongUniqueIndex";
+    public override string LastMigrationId => "20261226171945_RemoveLegacyTables";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -27,104 +27,6 @@ partial class SteamPartnerContextModelSnapshot : ModelSnapshot
             .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
-
-        modelBuilder.Entity("Dysnomia.Common.SteamWebAPI.Models.PackageSales", b =>
-            {
-                b.Property<DateOnly>("Date")
-                    .HasColumnType("date");
-
-                b.Property<int>("BundleId")
-                    .HasColumnType("integer");
-
-                b.Property<long>("ProductId")
-                    .HasColumnType("bigint");
-
-                b.Property<string>("Type")
-                    .HasColumnType("text");
-
-                b.Property<string>("Platform")
-                    .HasColumnType("text");
-
-                b.Property<string>("CountryCode")
-                    .HasColumnType("text");
-
-                b.Property<decimal>("SalePrice")
-                    .HasColumnType("numeric");
-
-                b.Property<decimal>("BasePrice")
-                    .HasColumnType("numeric");
-
-                b.Property<string>("BundleName")
-                    .HasColumnType("text");
-
-                b.Property<int>("ChargebackAndReturns")
-                    .HasColumnType("integer");
-
-                b.Property<string>("Country")
-                    .HasColumnType("text");
-
-                b.Property<string>("Currency")
-                    .HasColumnType("text");
-
-                b.Property<string>("Game")
-                    .HasColumnType("text");
-
-                b.Property<int>("GrossUnits")
-                    .HasColumnType("integer");
-
-                b.Property<int>("NetUnits")
-                    .HasColumnType("integer");
-
-                b.Property<string>("ProductName")
-                    .HasColumnType("text");
-
-                b.Property<string>("Region")
-                    .HasColumnType("text");
-
-                b.Property<string>("Tag")
-                    .HasColumnType("text");
-
-                b.Property<decimal>("USDChargebackAndReturns")
-                    .HasColumnType("numeric");
-
-                b.Property<decimal>("USDGrossSteamSales")
-                    .HasColumnType("numeric");
-
-                b.Property<decimal>("USDNetSteamSales")
-                    .HasColumnType("numeric");
-
-                b.Property<decimal>("USDVATTaxes")
-                    .HasColumnType("numeric");
-
-                b.HasKey("Date", "BundleId", "ProductId", "Type", "Platform", "CountryCode", "SalePrice");
-
-                b.ToTable("PackagesSales", "steampartner");
-            });
-
-        modelBuilder.Entity("Dysnomia.Common.SteamWebAPI.Models.WishlistActions", b =>
-            {
-                b.Property<DateOnly>("Date")
-                    .HasColumnType("date");
-
-                b.Property<string>("Game")
-                    .HasColumnType("text");
-
-                b.Property<int>("Adds")
-                    .HasColumnType("integer");
-
-                b.Property<int>("Deletes")
-                    .HasColumnType("integer");
-
-                b.Property<int>("Gifts")
-                    .HasColumnType("integer");
-
-                b.Property<int>("PurchasesAndActivations")
-                    .HasColumnType("integer");
-
-                b.HasKey("Date", "Game");
-
-                b.ToTable("WishlistActions", "steampartner");
-            });
 
         modelBuilder.Entity("Lumen.Modules.SteamPartner.Common.Models.SteamEvent", b =>
             {

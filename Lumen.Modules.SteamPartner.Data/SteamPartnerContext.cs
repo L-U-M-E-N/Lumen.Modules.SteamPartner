@@ -17,8 +17,6 @@ namespace Lumen.Modules.SteamPartner.Data {
         public DbSet<SteamGames> SteamGames { get; set; } = null!;
         public DbSet<SteamPackageSale> SteamPackageSales { get; set; } = null!;
         public DbSet<SteamWishlist> SteamWishlists { get; set; } = null!;
-        public DbSet<PackageSales> PackagesSales { get; set; } = null!;
-        public DbSet<WishlistActions> WishlistActions { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder) {
             modelBuilder.HasDefaultSchema(SCHEMA_NAME);
@@ -36,12 +34,6 @@ namespace Lumen.Modules.SteamPartner.Data {
 
             var steamGamesModelBuilder = modelBuilder.Entity<SteamGames>();
             steamGamesModelBuilder.HasKey(x => x.AppId);
-
-            var wishlistActionsModelBuilder = modelBuilder.Entity<WishlistActions>();
-            wishlistActionsModelBuilder.HasKey(x => new { x.Date, x.Game });
-
-            var packageSalesModelBuilder = modelBuilder.Entity<PackageSales>();
-            packageSalesModelBuilder.HasKey(x => new { x.Date, x.BundleId, x.ProductId, x.Type, x.Platform, x.CountryCode, x.SalePrice });
 
             var steamReviewsModelBuilder = modelBuilder.Entity<SteamReview>();
             steamReviewsModelBuilder.HasKey(x => x.RecommendationId);
